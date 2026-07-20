@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Lady of Fathima Shrine | Krishnagiri, Tamil Nadu</title>
+  <meta name="description" content="Our Lady of Fatima Shrine, Krishnagiri — A Place of Faith, Prayer, Hope and Spiritual Renewal. Join us for Holy Mass, prayer, and community fellowship in Krishnagiri, Tamil Nadu, India." />
+  <meta name="keywords" content="Our Lady of Fatima Shrine, Krishnagiri, Catholic Church, Tamil Nadu, Diocese of Dharmapuri, Holy Mass, Prayer, Fatima Shrine" />
+  <meta name="author" content="Our Lady of Fatima Shrine, Krishnagiri" />
+  <meta property="og:title" content="Our Lady of Fatima Shrine | Krishnagiri" />
+  <meta property="og:description" content="A Place of Faith, Prayer, Hope and Spiritual Renewal" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="#hero" class="nav-brand" aria-label="Our Lady of Fatima Shrine Home">
+      <img src="logo.png" alt="Shrine Logo" class="nav-logo" onerror="this.style.display='none'" />
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Our Lady of Fatima Shrine</span>
+        <span class="nav-brand-sub">Krishnagiri, Tamil Nadu</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#history" class="nav-link">History</a></li>
+      <li><a href="#mass-timings" class="nav-link">Mass Timings</a></li>
+      <li><a href="#ministries" class="nav-link">Ministries</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#events" class="nav-link">Events</a></li>
+      <li><a href="#prayer" class="nav-link">Prayer</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle Theme">
+        <i class="fas fa-moon" id="theme-icon"></i>
+      </button>
+      <!-- Admin login button — only visible when not logged in -->
+      <button id="admin-nav-login-btn" class="admin-nav-login-btn" aria-label="Admin Login" title="Admin Login">
+        <i class="fas fa-lock"></i><span>Admin</span>
+      </button>
+      <!-- Admin logout button — visible only when logged in -->
+      <button id="admin-nav-logout-btn" class="admin-nav-logout-btn" style="display:none;" aria-label="Exit Admin Mode" title="Exit Admin Mode">
+        <i class="fas fa-shield-alt"></i><span>Admin Mode</span>
+      </button>
+      <a href="#donation" class="btn btn-primary btn-sm nav-cta">Donate ✦</a>
+      <button id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" role="dialog" aria-label="Mobile navigation" aria-modal="true">
+  <button id="mobile-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  <a href="#about" class="mobile-nav-link">About</a>
+  <a href="#history" class="mobile-nav-link">History</a>
+  <a href="#mass-timings" class="mobile-nav-link">Mass Timings</a>
+  <a href="#ministries" class="mobile-nav-link">Ministries</a>
+  <a href="#gallery" class="mobile-nav-link">Gallery</a>
+  <a href="#events" class="mobile-nav-link">Events</a>
+  <a href="#prayer" class="mobile-nav-link">Prayer Request</a>
+  <a href="#donation" class="mobile-nav-link">Donate</a>
+  <a href="#contact" class="mobile-nav-link">Contact</a>
+</div>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section id="hero" aria-label="Welcome Hero">
+  <div class="hero-bg" role="img" aria-label="Our Lady of Fatima Shrine Church Building"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Floating Particles -->
+  <div class="hero-particles" id="hero-particles" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Diocese of Dharmapuri &nbsp;·&nbsp; Krishnagiri, Tamil Nadu
+    </div>
+
+    <h1 class="hero-title">
+      Welcome to<br>
+      <span>Our Lady of Fatima</span><br>
+      Shrine
+    </h1>
+
+    <div class="hero-divider" aria-hidden="true">
+      <div class="hero-divider-line"></div>
+      <span class="hero-divider-icon">✦</span>
+      <div class="hero-divider-line"></div>
+    </div>
+
+    <p class="hero-subtitle">
+      A Place of Faith, Prayer, Hope and Spiritual Renewal —<br>
+      Serving the faithful community of Krishnagiri with devotion, prayer, and the love of Christ.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#mass-timings" class="btn btn-primary" id="btn-join-worship">
+        <i class="fas fa-church"></i> Join Worship
+      </a>
+      <a href="#" class="btn btn-glass" id="btn-watch-live" onclick="LiveManager.openModal(); return false;">
+        <i class="fas fa-play-circle"></i> Watch Live
+        <span class="live-pulse" id="live-pulse-dot" style="display:none;"></span>
+      </a>
+      <a href="#prayer" class="btn btn-glass" id="btn-prayer-request">
+        <i class="fas fa-hands-praying"></i> Prayer Request
+      </a>
+      <a href="#contact" class="btn btn-outline" id="btn-contact">
+        <i class="fas fa-envelope"></i> Contact Us
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-icon"><i class="fas fa-church"></i></span>
+        <span class="hero-stat-text">Established Parish</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-icon"><i class="fas fa-map-marker-alt"></i></span>
+        <span class="hero-stat-text">Diocese of Dharmapuri</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-icon"><i class="fas fa-globe-asia"></i></span>
+        <span class="hero-stat-text">Tamil Nadu, India</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT THE SHRINE
+     ============================================================ -->
+<section id="about" class="section" aria-label="About the Shrine">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap reveal-left">
+        <div class="about-corner-deco"></div>
+        <div class="about-image-frame">
+          <img src="about-bg.png" alt="Our Lady of Fatima Shrine Interior" loading="lazy">
+        </div>
+        <div class="about-image-badge">
+          <span class="about-image-badge-num">238+</span>
+          <span class="about-image-badge-text">Years of Faith</span>
+        </div>
+        <div class="about-corner-deco-br"></div>
+      </div>
+
+      <div class="about-text-block reveal-right">
+        <div class="section-header">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">About the <span class="gold-text">Shrine</span></h2>
+        </div>
+
+        <p class="about-para">
+          Our Lady of Fatima Shrine is one of the most significant Catholic centers of worship in Krishnagiri. The parish has a rich spiritual heritage spanning generations and continues to serve thousands of faithful through worship, evangelization, education, and charitable works.
+        </p>
+        <p class="about-para">
+          The shrine stands as a symbol of faith, unity, and devotion to Our Lady of Fatima — drawing pilgrims and devotees from across Tamil Nadu and beyond, united in prayer and the sacramental life of the Church.
+        </p>
+
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-cross"></i></div>
+            <div class="about-feature-text">
+              <h4>Holy Eucharist</h4>
+              <p>Daily Mass & Sacraments</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-hands-praying"></i></div>
+            <div class="about-feature-text">
+              <h4>Prayer Ministry</h4>
+              <p>Adoration & Intercession</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-book-open"></i></div>
+            <div class="about-feature-text">
+              <h4>Faith Education</h4>
+              <p>Catechism & Formation</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-heart"></i></div>
+            <div class="about-feature-text">
+              <h4>Charity Works</h4>
+              <p>Community Outreach</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar reveal">
+      <div class="stat-item">
+        <div class="stat-num" data-count="238">238</div>
+        <div class="stat-label">Years of Heritage</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-count="5000">5000+</div>
+        <div class="stat-label">Faithful Served</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-count="6">6</div>
+        <div class="stat-label">Ministries</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-count="1972">1972</div>
+        <div class="stat-label">Shrine Established</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HISTORY SECTION
+     ============================================================ -->
+<section id="history" class="section section-alt" aria-label="Parish History">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Our Heritage</span>
+      <h2 class="section-title">A Legacy of <span class="gold-text">Faith & Devotion</span></h2>
+      <p class="section-subtitle">Two centuries of Catholic presence in Krishnagiri — from a humble chapel to a magnificent shrine</p>
+    </div>
+
+    <!-- Part 1: St. Ignatius of Loyola Church -->
+    <div class="history-part reveal">
+      <div class="history-part-header">
+        <h3 class="history-part-title">✦ St. Ignatius of Loyola Church</h3>
+        <span class="history-part-badge">Part I — 1786 to 2017</span>
+      </div>
+
+      <div class="timeline" id="timeline-ignatius">
+        <!-- Timeline items injected by JS -->
+      </div>
+    </div>
+
+    <div class="divider-ornate"><span>✦</span></div>
+
+    <!-- Part 2: Our Lady of Fatima Shrine -->
+    <div class="history-part reveal">
+      <div class="history-part-header">
+        <h3 class="history-part-title">✦ Our Lady of Fatima Shrine</h3>
+        <span class="history-part-badge">Part II — 1930 to Present</span>
+      </div>
+
+      <div class="timeline" id="timeline-fatima">
+        <!-- Timeline items injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CURRENT PARISH PRIEST
+     ============================================================ -->
+<section id="current-priest" class="section" aria-label="Current Parish Priest">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Shepherd of the Flock</span>
+      <h2 class="section-title">Our Parish <span class="gold-text">Priest</span></h2>
+    </div>
+
+    <div class="priest-card-main reveal">
+      <div class="priest-photo-wrap">
+        <div class="priest-photo-frame" id="current-priest-photo-frame">
+          <div class="priest-photo-placeholder">
+            <span class="icon">✟</span>
+            <span>Parish Priest</span>
+          </div>
+        </div>
+        <span class="priest-photo-badge">Current Parish Priest</span>
+      </div>
+
+      <div class="priest-info" id="current-priest-info">
+        <p class="priest-title">Reverend Father</p>
+        <h2 class="priest-name" id="priest-name-display">Rev. Fr. R. Arulraj</h2>
+        <div class="priest-meta">
+          <span class="priest-meta-item">
+            <span class="icon"><i class="fas fa-calendar-alt"></i></span>
+            Serving since 2025
+          </span>
+          <span class="priest-meta-item">
+            <span class="icon"><i class="fas fa-map-marker-alt"></i></span>
+            Our Lady of Fathima Shrine, Krishnagiri
+          </span>
+          <span class="priest-meta-item">
+            <span class="icon"><i class="fas fa-church"></i></span>
+            Diocese of Dharmapuri
+          </span>
+        </div>
+        <blockquote class="priest-bio">
+          "Feed my lambs, tend my sheep." — John 21:15-17<br><br>
+          Rev. Fr. R. Arulraj serves as the Parish Priest of Our Lady of Fatima Shrine, Krishnagiri, guiding the faithful community with pastoral care, spiritual leadership, and devoted service to God's people.
+        </blockquote>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-envelope"></i> Contact Father</a>
+          <a href="#prayer" class="btn btn-outline"><i class="fas fa-hands-praying"></i> Prayer Request</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PARISH PRIESTS THROUGH THE YEARS
+     ============================================================ -->
+<section id="priests-history" class="section section-alt" aria-label="Parish Priests History">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Our Shepherds</span>
+      <h2 class="section-title">Parish Priests <span class="gold-text">Through the Years</span></h2>
+      <p class="section-subtitle">Honoring the devoted men who have shepherded this community from 1930 to the present</p>
+    </div>
+
+    <div class="priests-table-wrap reveal">
+      <table class="priests-table" aria-label="Parish Priests History">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Period</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody id="priests-history-tbody">
+          <!-- Injected by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRIESTS FROM OUR PARISH
+     ============================================================ -->
+<section id="parish-priests" class="section" aria-label="Priests from our Parish">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Sons of the Parish</span>
+      <h2 class="section-title">Priests from <span class="gold-text">Our Parish</span></h2>
+      <p class="section-subtitle">Celebrating the priests who were called to holy orders from our beloved community</p>
+    </div>
+
+    <div class="cards-grid" id="parish-priests-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SISTERS FROM OUR PARISH
+     ============================================================ -->
+<section id="parish-sisters" class="section section-alt" aria-label="Sisters from our Parish">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Daughters of the Parish</span>
+      <h2 class="section-title">Sisters from <span class="gold-text">Our Parish</span></h2>
+      <p class="section-subtitle">Honoring the consecrated women who have devoted their lives to Christ from our community</p>
+    </div>
+
+    <div class="cards-grid" id="parish-sisters-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MASS TIMINGS
+     ============================================================ -->
+<section id="mass-timings" class="section" aria-label="Mass Timings">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Join Us in Prayer</span>
+      <h2 class="section-title">Mass <span class="gold-text">Schedule</span></h2>
+      <p class="section-subtitle">Come and experience the grace of the Eucharist with our faith community</p>
+    </div>
+
+    <div class="timings-grid" id="mass-timings-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MINISTRIES
+     ============================================================ -->
+<section id="ministries" class="section section-alt" aria-label="Parish Ministries">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Serve the Lord</span>
+      <h2 class="section-title">Our <span class="gold-text">Ministries</span></h2>
+      <p class="section-subtitle">Discover how you can grow in faith and serve our community through our vibrant ministries</p>
+    </div>
+
+    <div class="ministries-grid" id="ministries-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section id="gallery" class="section" aria-label="Photo Gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Moments of Grace</span>
+      <h2 class="section-title">Photo <span class="gold-text">Gallery</span></h2>
+      <p class="section-subtitle">Glimpses of our parish life — celebrations, worship, and community moments</p>
+    </div>
+
+    <div class="gallery-filters reveal" role="group" aria-label="Gallery categories">
+      <button class="gallery-filter-btn active" data-filter="all" id="filter-all">All Photos</button>
+      <button class="gallery-filter-btn" data-filter="church" id="filter-church">Church Building</button>
+      <button class="gallery-filter-btn" data-filter="liturgy" id="filter-liturgy">Liturgical</button>
+      <button class="gallery-filter-btn" data-filter="feast" id="filter-feast">Feast</button>
+      <button class="gallery-filter-btn" data-filter="youth" id="filter-youth">Youth</button>
+      <button class="gallery-filter-btn" data-filter="community" id="filter-community">Community</button>
+      <button class="gallery-filter-btn" data-filter="events" id="filter-events">Events</button>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" role="dialog" aria-label="Image Lightbox" aria-modal="true">
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">
+      <i class="fas fa-times"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="Gallery image" />
+  </div>
+</div>
+
+<!-- ============================================================
+     EVENTS
+     ============================================================ -->
+<section id="events" class="section section-alt" aria-label="Parish Events">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Upcoming & Past</span>
+      <h2 class="section-title">Parish <span class="gold-text">Events</span></h2>
+      <p class="section-subtitle">Stay connected with our community through celebrations, feasts, and special gatherings</p>
+    </div>
+
+    <div class="events-tabs reveal" role="tablist">
+      <button class="events-tab active" data-tab="upcoming" role="tab" aria-selected="true" id="tab-upcoming">Upcoming</button>
+      <button class="events-tab" data-tab="past" role="tab" aria-selected="false" id="tab-past">Past Events</button>
+      <button class="events-tab" data-tab="feast" role="tab" aria-selected="false" id="tab-feast">Annual Feast</button>
+    </div>
+
+    <div class="events-grid" id="events-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Watch Live Modal -->
+<div class="modal-overlay" id="live-modal" role="dialog" aria-modal="true" aria-labelledby="live-modal-title">
+  <div class="modal-box live-modal-box">
+    <button class="modal-close-btn" id="live-modal-close" aria-label="Close">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="live-modal-header">
+      <span class="live-status-badge" id="live-status-badge">⚫ Offline</span>
+      <h3 class="modal-title" id="live-modal-title">Watch Live Mass</h3>
+      <p class="modal-subtitle" id="live-modal-subtitle">Our Lady of Fatima Shrine, Krishnagiri</p>
+    </div>
+    <!-- Embed player -->
+    <div class="live-embed-wrap" id="live-embed-wrap">
+      <div class="live-embed-placeholder" id="live-embed-placeholder">
+        <div class="live-ph-icon">📡</div>
+        <p id="live-ph-msg">No live stream configured yet.<br>Admin can set a YouTube or Facebook link.</p>
+      </div>
+      <!-- iframe injected by LiveManager -->
+    </div>
+    <!-- Direct link fallback -->
+    <div id="live-link-wrap" style="display:none;margin-top:12px;text-align:center;">
+      <a id="live-external-link" href="#" target="_blank" class="btn btn-primary" rel="noopener noreferrer">
+        <i class="fab fa-youtube"></i> <span id="live-link-label">Open on YouTube</span>
+      </a>
+    </div>
+    <p class="live-schedule-note" id="live-schedule-note"></p>
+  </div>
+</div>
+
+<!-- Event Registration Modal -->
+<div class="modal-overlay" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+  <div class="modal-box">
+    <button class="modal-close-btn" id="event-modal-close" aria-label="Close modal">
+      <i class="fas fa-times"></i>
+    </button>
+    <h3 class="modal-title" id="event-modal-title">Event Registration</h3>
+    <p class="modal-subtitle" id="event-modal-subtitle">Register for the upcoming event</p>
+    <form id="event-register-form">
+      <div class="form-group">
+        <label class="form-label" for="reg-name">Full Name *</label>
+        <input type="text" class="form-input" id="reg-name" placeholder="Your full name" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-phone">Phone Number *</label>
+        <input type="tel" class="form-input" id="reg-phone" placeholder="Your phone number" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Email Address</label>
+        <input type="email" class="form-input" id="reg-email" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-count">Number of Attendees</label>
+        <input type="number" class="form-input" id="reg-count" min="1" max="20" value="1" />
+      </div>
+      <button type="submit" class="btn btn-primary form-submit">Register Now</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     PRAYER REQUEST
+     ============================================================ -->
+<section id="prayer" class="section" aria-label="Prayer Request">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Bring Your Intentions</span>
+      <h2 class="section-title">Prayer <span class="gold-text">Request</span></h2>
+      <p class="section-subtitle">Share your prayer intentions with our community — we will lift them up together before God</p>
+    </div>
+
+    <div class="prayer-grid">
+      <div class="prayer-info reveal-left">
+        <h3 class="section-title" style="font-size:1.5rem; margin-bottom:16px;">
+          "Ask and it will be given to you"
+          <span style="display:block; font-size:0.8rem; color:var(--gold); font-family:var(--font-body); font-style:italic; margin-top:4px;">— Matthew 7:7</span>
+        </h3>
+        <p class="about-para">
+          We invite you to share your prayer intentions with our parish community. Our priests and prayer teams intercede daily for all submitted intentions.
+        </p>
+
+        <div class="prayer-types">
+          <div class="prayer-type-item">
+            <div class="prayer-type-icon">🙏</div>
+            <div class="prayer-type-text">
+              <h4>Personal Intentions</h4>
+              <p>Health, family, employment, relationships & more</p>
+            </div>
+          </div>
+          <div class="prayer-type-item">
+            <div class="prayer-type-icon">🕯️</div>
+            <div class="prayer-type-text">
+              <h4>Anonymous Requests</h4>
+              <p>Submit confidentially — only God needs to know</p>
+            </div>
+          </div>
+          <div class="prayer-type-item">
+            <div class="prayer-type-icon">⛪</div>
+            <div class="prayer-type-text">
+              <h4>Holy Mass Intentions</h4>
+              <p>Request a Holy Mass to be offered for your intention</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="prayer-form-card">
+          <h3 class="prayer-form-title">✦ Submit Your Prayer Request</h3>
+          <form id="prayer-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="prayer-name">Your Name</label>
+              <input type="text" class="form-input" id="prayer-name" placeholder="Leave blank for anonymous" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prayer-type-select">Request Type *</label>
+              <select class="form-select" id="prayer-type-select" required>
+                <option value="">Select request type</option>
+                <option value="personal">Personal Prayer Intention</option>
+                <option value="anonymous">Anonymous Prayer Request</option>
+                <option value="mass">Holy Mass Intention</option>
+                <option value="healing">Healing Prayer</option>
+                <option value="thanksgiving">Thanksgiving</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prayer-intention">Your Intention *</label>
+              <textarea class="form-textarea" id="prayer-intention" placeholder="Share your prayer intention here..." rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prayer-contact">Contact (Optional)</label>
+              <input type="text" class="form-input" id="prayer-contact" placeholder="Phone or email for follow-up" />
+            </div>
+            <div class="form-group">
+              <div class="form-checkbox-group">
+                <input type="checkbox" class="form-checkbox" id="prayer-anonymous" />
+                <label class="form-checkbox-label" for="prayer-anonymous">Keep my request anonymous</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="form-checkbox-group">
+                <input type="checkbox" class="form-checkbox" id="prayer-mass-intention" />
+                <label class="form-checkbox-label" for="prayer-mass-intention">I would like a Holy Mass offered for this intention</label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit" id="prayer-submit-btn">
+              <i class="fas fa-hands-praying"></i> Submit Prayer Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DONATION SECTION
+     ============================================================ -->
+<section id="donation" class="section" aria-label="Support Our Mission">
+  <div class="container">
+    <div class="section-header reveal" style="color: var(--white);">
+      <span class="section-label" style="color:var(--gold);">Support the Mission</span>
+      <h2 class="section-title" style="color:var(--white);">Donate to <span class="gold-shimmer">Our Shrine</span></h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.6);">Your generous contributions help us maintain the shrine, support ministry programs, and serve the community</p>
+    </div>
+
+    <div class="donation-grid reveal">
+      <!-- UPI / QR Card -->
+      <div class="donation-card">
+        <div class="donation-card-icon">📱</div>
+        <h3 class="donation-card-title">UPI / QR Payment</h3>
+        <div class="donation-qr" id="donation-qr-wrap">
+          <div class="donation-qr-placeholder" id="donation-qr-placeholder">
+            <span class="icon">⊞</span>
+            <span>Scan QR Code<br>to Donate</span>
+          </div>
+          <!-- Uploaded QR image inserted here by BankManager -->
+        </div>
+        <p class="donation-upi" id="donation-upi-id">UPI ID: fathimashrine.kgri@upi</p>
+        <button class="donation-copy-btn" onclick="BankManager.copy('upi')" id="donation-copy-upi" title="Copy UPI ID">
+          📋 Copy UPI ID
+        </button>
+        <p style="font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:8px;">Supports Google Pay, PhonePe, Paytm &amp; more</p>
+      </div>
+
+      <!-- Bank Transfer Card -->
+      <div class="donation-card">
+        <div class="donation-card-icon">🏦</div>
+        <h3 class="donation-card-title">Bank Transfer</h3>
+        <div class="donation-bank-details">
+          <div class="bank-detail-row">
+            <span class="bank-detail-label">Account Name</span>
+            <span class="bank-detail-value" id="bk-account-name">Our Lady of Fatima Shrine</span>
+          </div>
+          <div class="bank-detail-row">
+            <span class="bank-detail-label">Bank Name</span>
+            <span class="bank-detail-value" id="bk-bank-name">To Be Updated</span>
+          </div>
+          <div class="bank-detail-row">
+            <span class="bank-detail-label">Account Number</span>
+            <span class="bank-detail-value" id="bk-account-no">XXXX XXXX XXXX</span>
+          </div>
+          <div class="bank-detail-row">
+            <span class="bank-detail-label">IFSC Code</span>
+            <span class="bank-detail-value" id="bk-ifsc">XXXXX0000000</span>
+          </div>
+          <div class="bank-detail-row">
+            <span class="bank-detail-label">Branch</span>
+            <span class="bank-detail-value" id="bk-branch">Krishnagiri Branch</span>
+          </div>
+        </div>
+        <button class="donation-copy-btn" onclick="BankManager.copy('account')" title="Copy Account Number">
+          📋 Copy Account No.
+        </button>
+        <p id="bk-notes" style="font-size:0.72rem; color:rgba(255,255,255,0.35); margin-top:12px; text-align:center;">Contact the parish office to update bank details</p>
+      </div>
+
+      <!-- Online Donation Card -->
+      <div class="donation-card">
+        <div class="donation-card-icon">💛</div>
+        <h3 class="donation-card-title">Why Give?</h3>
+        <div style="text-align:left; display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:0.85rem; color:rgba(255,255,255,0.7);">
+            <span style="color:var(--gold); margin-top:2px;">✦</span>
+            <span>Maintain and beautify the shrine building</span>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:0.85rem; color:rgba(255,255,255,0.7);">
+            <span style="color:var(--gold); margin-top:2px;">✦</span>
+            <span>Support ministry programs for youth and families</span>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:0.85rem; color:rgba(255,255,255,0.7);">
+            <span style="color:var(--gold); margin-top:2px;">✦</span>
+            <span>Fund charitable outreach to the poor and sick</span>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:0.85rem; color:rgba(255,255,255,0.7);">
+            <span style="color:var(--gold); margin-top:2px;">✦</span>
+            <span>Sustain catechism and faith education programs</span>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:0.85rem; color:rgba(255,255,255,0.7);">
+            <span style="color:var(--gold); margin-top:2px;">✦</span>
+            <span>Enable annual feast and liturgical celebrations</span>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; font-style:italic; color:rgba(255,255,255,0.45); text-align:center; border-top:1px solid rgba(255,255,255,0.1); padding-top:16px;">
+          "Each of you should give what you have decided in your heart to give" — 2 Cor 9:7
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT & LOCATION
+     ============================================================ -->
+<section id="contact" class="section" aria-label="Contact and Location">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Contact <span class="gold-text">Us</span></h2>
+      <p class="section-subtitle">We'd love to hear from you — visit us, call us, or send us an email</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="contact-card">
+          <h3 class="contact-card-title"><i class="fas fa-map-marker-alt"></i> Address</h3>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-church"></i></div>
+            <div class="contact-detail-text">
+              <strong>Our Lady of Fatima Shrine</strong>
+              Bangalore Road,<br>
+              Krishnagiri – 635001<br>
+              Tamil Nadu, India
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3 class="contact-card-title"><i class="fas fa-phone-alt"></i> Phone & Email</h3>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-phone"></i></div>
+            <div class="contact-detail-text">
+              <strong>Parish Office</strong>
+              <a href="tel:04343236836">04343-236836</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-detail-text">
+              <strong>Email</strong>
+              <a href="mailto:fathimashrine.kgri@gmail.com">fathimashrine.kgri@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3 class="contact-card-title"><i class="fas fa-clock"></i> Office Hours</h3>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-calendar-week"></i></div>
+            <div class="contact-detail-text">
+              <strong>Monday – Saturday</strong>
+              8:00 AM – 12:00 PM, 3:00 PM – 6:00 PM
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-calendar-day"></i></div>
+            <div class="contact-detail-text">
+              <strong>Sunday</strong>
+              After Morning Mass – 12:00 PM
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.5!2d78.2141!3d12.5266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bac35f7b4b6f7d5%3A0x8f2c43b6a2d0c0b0!2sOur%20Lady%20of%20Fatima%20Shrine%2C%20Krishnagiri!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Our Lady of Fatima Shrine Location on Google Maps"
+          ></iframe>
+          <div class="map-actions">
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Our+Lady+of+Fatima+Shrine+Krishnagiri"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-btn map-btn-primary"
+              id="btn-get-directions"
+            >
+              <i class="fas fa-directions"></i> Get Directions
+            </a>
+            <a
+              href="https://www.google.com/maps/search/Our+Lady+of+Fatima+Shrine+Krishnagiri"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-btn map-btn-outline"
+              id="btn-open-maps"
+            >
+              <i class="fas fa-map"></i> Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOCIAL MEDIA FLOATING SIDEBAR
+     ============================================================ -->
+<div id="social-sidebar" aria-label="Social Media Links">
+  <a href="#" class="social-icon-btn social-whatsapp" data-label="WhatsApp" id="social-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <a href="#" class="social-icon-btn social-facebook" data-label="Facebook" id="social-facebook" target="_blank" rel="noopener" aria-label="Facebook">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="#" class="social-icon-btn social-instagram" data-label="Instagram" id="social-instagram" target="_blank" rel="noopener" aria-label="Instagram">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="#" class="social-icon-btn social-youtube" data-label="YouTube" id="social-youtube" target="_blank" rel="noopener" aria-label="YouTube">
+    <i class="fab fa-youtube"></i>
+  </a>
+  <a href="#" class="social-icon-btn social-telegram" data-label="Telegram" id="social-telegram" target="_blank" rel="noopener" aria-label="Telegram">
+    <i class="fab fa-telegram-plane"></i>
+  </a>
+  <a href="#" class="social-icon-btn social-twitter" data-label="X (Twitter)" id="social-twitter" target="_blank" rel="noopener" aria-label="X Twitter">
+    <i class="fab fa-x-twitter"></i>
+  </a>
+  <a href="#" class="social-icon-btn social-linkedin" data-label="LinkedIn" id="social-linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+    <i class="fab fa-linkedin-in"></i>
+  </a>
+  <a href="mailto:fathimashrine.kgri@gmail.com" class="social-icon-btn social-email" data-label="Email" id="social-email" aria-label="Email">
+    <i class="fas fa-envelope"></i>
+  </a>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer id="footer" aria-label="Footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="logo.png" alt="Shrine Logo" class="footer-logo" onerror="this.style.display='none'" />
+          <div>
+            <div class="footer-brand-name">Our Lady of Fatima Shrine</div>
+            <div class="footer-brand-sub">Krishnagiri · Since 1972</div>
+          </div>
+        </div>
+        <p class="footer-brand-desc">
+          "A Place of Faith, Prayer, Hope and Spiritual Renewal" — serving the faithful of Krishnagiri with devotion and the love of Christ.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-btn" id="footer-whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="footer-social-btn" id="footer-facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-btn" id="footer-instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-btn" id="footer-youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="footer-social-btn" id="footer-telegram" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about" class="footer-link">About the Shrine</a></li>
+          <li><a href="#history" class="footer-link">Our History</a></li>
+          <li><a href="#current-priest" class="footer-link">Parish Priest</a></li>
+          <li><a href="#mass-timings" class="footer-link">Mass Timings</a></li>
+          <li><a href="#ministries" class="footer-link">Ministries</a></li>
+          <li><a href="#gallery" class="footer-link">Gallery</a></li>
+          <li><a href="#events" class="footer-link">Events</a></li>
+          <li><a href="#donation" class="footer-link">Donate</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Sacraments</h4>
+        <ul class="footer-links">
+          <li><a href="#mass-timings" class="footer-link">Holy Eucharist</a></li>
+          <li><a href="#mass-timings" class="footer-link">Confession</a></li>
+          <li><a href="#contact" class="footer-link">Baptism</a></li>
+          <li><a href="#contact" class="footer-link">Confirmation</a></li>
+          <li><a href="#contact" class="footer-link">Matrimony</a></li>
+          <li><a href="#contact" class="footer-link">Anointing of the Sick</a></li>
+          <li><a href="#prayer" class="footer-link">Prayer Request</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Contact</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt icon"></i>
+          <span>Bangalore Road, Krishnagiri – 635001, Tamil Nadu, India</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone icon"></i>
+          <span><a href="tel:04343236836" style="color:inherit;">04343-236836</a></span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope icon"></i>
+          <span><a href="mailto:fathimashrine.kgri@gmail.com" style="color:inherit;">fathimashrine.kgri@gmail.com</a></span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-church icon"></i>
+          <span>Diocese of Dharmapuri</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        © <span id="current-year">2025</span> <span>Our Lady of Fatima Shrine</span>, Krishnagiri. All rights reserved. Designed with <span>♥</span> for the glory of God.
+      </p>
+      <a href="javascript:void(0)" class="footer-admin-link" id="admin-link" onclick="InlineAdmin.showLoginModal()">⚙ Admin</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button id="scroll-top" aria-label="Scroll to top" title="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- Toast Notification -->
+<div id="toast" role="alert" aria-live="polite">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-message">Success!</span>
+</div>
+
+<!-- ============================================================
+     ADMIN LOGIN MODAL
+     ============================================================ -->
+<div id="ail-modal" class="ail-overlay" role="dialog" aria-modal="true" aria-label="Admin Login" style="display:none;">
+  <div class="ail-box">
+    <button class="ail-close" id="ail-close-btn" aria-label="Close">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="ail-logo">✟</div>
+    <h2 class="ail-title">Admin Access</h2>
+    <p class="ail-subtitle">Our Lady of Fatima Shrine, Krishnagiri</p>
+    <div class="ail-badge">🔐 Secure Login</div>
+    <form id="ail-form" novalidate>
+      <div class="ail-field">
+        <i class="fas fa-user ail-field-icon"></i>
+        <input type="text" id="ail-username" class="ail-input" placeholder="Username" autocomplete="username" required />
+      </div>
+      <div class="ail-field">
+        <i class="fas fa-lock ail-field-icon"></i>
+        <input type="password" id="ail-password" class="ail-input" placeholder="Password" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="ail-submit-btn">Sign In <i class="fas fa-arrow-right"></i></button>
+      <div class="ail-error" id="ail-error"><i class="fas fa-exclamation-circle"></i> Invalid username or password.</div>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     ADMIN FLOATING TOOLBAR (visible only when logged in)
+     ============================================================ -->
+<div id="iadmin-toolbar" class="iadmin-toolbar" style="display:none;" role="toolbar" aria-label="Admin Toolbar">
+  <div class="iadmin-toolbar-brand">
+    <i class="fas fa-shield-alt"></i> Admin Mode
+  </div>
+  <div class="iadmin-toolbar-btns">
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('gallery')" title="Gallery Manager">
+      <i class="fas fa-images"></i><span>Gallery</span>
+    </button>
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('live')" title="Watch Live Settings">
+      <i class="fas fa-broadcast-tower"></i><span>Live</span>
+    </button>
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('events')" title="Events Manager">
+      <i class="fas fa-calendar-alt"></i><span>Events</span>
+    </button>
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('timings')" title="Mass Timings">
+      <i class="fas fa-clock"></i><span>Timings</span>
+    </button>
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('priest')" title="Parish Priest">
+      <i class="fas fa-user-tie"></i><span>Priest</span>
+    </button>
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('priests-list')" title="Priests History">
+      <i class="fas fa-list-ol"></i><span>History</span>
+    </button>
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('prayers')" title="Prayer Requests">
+      <i class="fas fa-hands-praying"></i><span>Prayers <span id="iadmin-prayer-badge" class="iadmin-badge">0</span></span>
+    </button>
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('social')" title="Social Media Links">
+      <i class="fas fa-share-alt"></i><span>Social</span>
+    </button>
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('contact')" title="Contact Details">
+      <i class="fas fa-address-card"></i><span>Contact</span>
+    </button>
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('password')" title="Change Password">
+      <i class="fas fa-key"></i><span>Password</span>
+    </button>
+    <button class="iadmin-tb-btn" onclick="InlineAdmin.openPanel('bank')" title="Bank Details &amp; QR">
+      <i class="fas fa-university"></i><span>Bank &amp; QR</span>
+    </button>
+    <button class="iadmin-tb-btn iadmin-tb-logout" onclick="InlineAdmin.logout()" title="Logout">
+      <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     ADMIN SLIDE-IN DRAWER PANEL
+     ============================================================ -->
+<div id="iadmin-overlay" class="iadmin-overlay" onclick="InlineAdmin.closePanel()" style="display:none;"></div>
+<div id="iadmin-drawer" class="iadmin-drawer" role="complementary" aria-label="Admin Panel">
+  <div class="iadmin-drawer-header">
+    <div class="iadmin-drawer-title-wrap">
+      <span class="iadmin-drawer-icon" id="iadmin-drawer-icon">⚙️</span>
+      <h3 class="iadmin-drawer-title" id="iadmin-drawer-title">Admin Panel</h3>
+    </div>
+    <button class="iadmin-drawer-close" onclick="InlineAdmin.closePanel()" aria-label="Close">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <!-- Sub-nav for quick switching -->
+  <div class="iadmin-subnav" id="iadmin-subnav">
+    <button onclick="InlineAdmin.openPanel('gallery')">📸</button>
+    <button onclick="InlineAdmin.openPanel('events')">📅</button>
+    <button onclick="InlineAdmin.openPanel('timings')">⏰</button>
+    <button onclick="InlineAdmin.openPanel('priest')">👤</button>
+    <button onclick="InlineAdmin.openPanel('priests-list')">📋</button>
+    <button onclick="InlineAdmin.openPanel('prayers')">🙏</button>
+    <button onclick="InlineAdmin.openPanel('social')">🔗</button>
+    <button onclick="InlineAdmin.openPanel('contact')">📞</button>
+    <button onclick="InlineAdmin.openPanel('password')">🔑</button>
+  </div>
+  <div id="iadmin-drawer-content" class="iadmin-drawer-content">
+    <!-- Injected by JS -->
+  </div>
+</div>
+
+<!-- Admin Toast -->
+<div id="iadmin-toast" class="iadmin-toast"><i class="fas fa-check-circle"></i> <span id="iadmin-toast-msg">Saved!</span></div>
+
+<!-- Admin Confirm -->
+<div id="iadmin-confirm" class="iadmin-confirm-overlay" style="display:none;">
+  <div class="iadmin-confirm-box">
+    <div style="font-size:2.5rem;margin-bottom:12px;">⚠️</div>
+    <h3 id="iadmin-confirm-title">Are you sure?</h3>
+    <p id="iadmin-confirm-text">This cannot be undone.</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;">
+      <button id="iadmin-confirm-yes" class="iadmin-confirm-yes">Delete</button>
+      <button id="iadmin-confirm-no" class="iadmin-confirm-no">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="app.js"></script>
+
+</body>
+</html>

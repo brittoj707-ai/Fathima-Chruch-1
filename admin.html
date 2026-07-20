@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Our Lady of Fatima Shrine</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     LOGIN SCREEN
+     ============================================================ -->
+<div id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-box">
+    <div class="login-logo-placeholder">✟</div>
+    <h1 class="login-title">Admin Dashboard</h1>
+    <p class="login-subtitle">Our Lady of Fatima Shrine, Krishnagiri</p>
+    <div class="login-badge">Secure Access</div>
+
+    <form id="login-form" novalidate>
+      <div class="login-field">
+        <i class="fas fa-user login-field-icon"></i>
+        <input type="text" class="login-input" id="login-username" placeholder="Username" autocomplete="username" required />
+      </div>
+      <div class="login-field">
+        <i class="fas fa-lock login-field-icon"></i>
+        <input type="password" class="login-input" id="login-password" placeholder="Password" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="login-btn" id="login-submit-btn">
+        <i class="fas fa-sign-in-alt"></i> &nbsp;Sign In
+      </button>
+      <div class="login-error" id="login-error">
+        <i class="fas fa-exclamation-circle"></i> Invalid username or password. Please try again.
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     ADMIN APPLICATION
+     ============================================================ -->
+<div id="admin-app">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="admin-sidebar" role="navigation" aria-label="Admin navigation">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-placeholder">✟</div>
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-name">Fatima Shrine</div>
+        <div class="sidebar-brand-sub">Admin Panel</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a class="sidebar-link active" data-panel="dashboard" id="nav-dashboard">
+        <span class="icon"><i class="fas fa-th-large"></i></span>
+        Dashboard
+      </a>
+
+      <div class="nav-section-label">Content</div>
+      <a class="sidebar-link" data-panel="gallery" id="nav-gallery">
+        <span class="icon"><i class="fas fa-images"></i></span>
+        Gallery Manager
+      </a>
+      <a class="sidebar-link" data-panel="events" id="nav-events">
+        <span class="icon"><i class="fas fa-calendar-alt"></i></span>
+        Events Manager
+      </a>
+      <a class="sidebar-link" data-panel="timings" id="nav-timings">
+        <span class="icon"><i class="fas fa-clock"></i></span>
+        Mass Timings
+      </a>
+
+      <div class="nav-section-label">People</div>
+      <a class="sidebar-link" data-panel="priest" id="nav-priest">
+        <span class="icon"><i class="fas fa-user-tie"></i></span>
+        Parish Priest
+      </a>
+      <a class="sidebar-link" data-panel="priests-list" id="nav-priests-list">
+        <span class="icon"><i class="fas fa-list-ol"></i></span>
+        Priests History
+      </a>
+      <a class="sidebar-link" data-panel="prayer" id="nav-prayer">
+        <span class="icon"><i class="fas fa-hands-praying"></i></span>
+        Prayer Requests
+        <span class="sidebar-badge" id="prayer-count-badge">0</span>
+      </a>
+
+      <div class="nav-section-label">Settings</div>
+      <a class="sidebar-link" data-panel="social" id="nav-social">
+        <span class="icon"><i class="fas fa-share-alt"></i></span>
+        Social Media Links
+      </a>
+      <a class="sidebar-link" data-panel="contact" id="nav-contact">
+        <span class="icon"><i class="fas fa-address-card"></i></span>
+        Contact Details
+      </a>
+      <a class="sidebar-link" data-panel="password" id="nav-password">
+        <span class="icon"><i class="fas fa-key"></i></span>
+        Change Password
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="index.html" target="_blank" class="sidebar-footer-btn">
+        <span><i class="fas fa-external-link-alt"></i></span>
+        View Website
+      </a>
+      <button class="sidebar-footer-btn danger" id="logout-btn">
+        <span><i class="fas fa-sign-out-alt"></i></span>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="admin-main">
+
+    <!-- HEADER -->
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <button class="admin-menu-toggle" id="admin-menu-toggle" aria-label="Toggle sidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div>
+          <div class="admin-page-title" id="admin-page-title">Dashboard</div>
+          <div class="admin-breadcrumb">Our Lady of Fatima Shrine › Admin</div>
+        </div>
+      </div>
+      <div class="admin-header-right">
+        <a href="index.html" target="_blank" class="admin-btn-sm admin-btn-ghost">
+          <i class="fas fa-eye"></i> View Site
+        </a>
+        <div class="header-avatar" title="Administrator">A</div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="admin-content">
+
+      <!-- ======================================================
+           PANEL: DASHBOARD
+           ====================================================== -->
+      <div class="admin-panel active" id="panel-dashboard">
+        <div class="stats-row">
+          <div class="stat-widget">
+            <div class="stat-widget-icon widget-gold"><i class="fas fa-images" style="color:#C9A84C"></i></div>
+            <div class="stat-widget-info">
+              <div class="stat-widget-num" id="stat-photos">0</div>
+              <div class="stat-widget-label">Gallery Photos</div>
+            </div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-icon widget-blue"><i class="fas fa-calendar-alt" style="color:#60A5FA"></i></div>
+            <div class="stat-widget-info">
+              <div class="stat-widget-num" id="stat-events">0</div>
+              <div class="stat-widget-label">Events Listed</div>
+            </div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-icon widget-green"><i class="fas fa-hands-praying" style="color:#10B981"></i></div>
+            <div class="stat-widget-info">
+              <div class="stat-widget-num" id="stat-prayers">0</div>
+              <div class="stat-widget-label">Prayer Requests</div>
+            </div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-icon widget-purple"><i class="fas fa-users" style="color:#A78BFA"></i></div>
+            <div class="stat-widget-info">
+              <div class="stat-widget-num" id="stat-priests">0</div>
+              <div class="stat-widget-label">Parish Members</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-bolt"></i> Quick Actions</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px;">
+            <button class="admin-btn-sm admin-btn-gold" onclick="AdminApp.switchPanel('gallery')" style="padding:14px; border-radius:12px; justify-content:center;">
+              <i class="fas fa-upload"></i> Upload Photos
+            </button>
+            <button class="admin-btn-sm admin-btn-ghost" onclick="AdminApp.switchPanel('events')" style="padding:14px; border-radius:12px; justify-content:center;">
+              <i class="fas fa-plus"></i> Add Event
+            </button>
+            <button class="admin-btn-sm admin-btn-ghost" onclick="AdminApp.switchPanel('timings')" style="padding:14px; border-radius:12px; justify-content:center;">
+              <i class="fas fa-clock"></i> Update Timings
+            </button>
+            <button class="admin-btn-sm admin-btn-ghost" onclick="AdminApp.switchPanel('prayer')" style="padding:14px; border-radius:12px; justify-content:center;">
+              <i class="fas fa-inbox"></i> View Prayers
+            </button>
+            <button class="admin-btn-sm admin-btn-ghost" onclick="AdminApp.switchPanel('social')" style="padding:14px; border-radius:12px; justify-content:center;">
+              <i class="fas fa-share-alt"></i> Social Links
+            </button>
+            <button class="admin-btn-sm admin-btn-ghost" onclick="AdminApp.switchPanel('priest')" style="padding:14px; border-radius:12px; justify-content:center;">
+              <i class="fas fa-user-edit"></i> Update Priest
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-info-circle"></i> Shrine Information</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; font-size:0.88rem; color:var(--text-secondary);">
+            <div><strong style="color:var(--gold);">Shrine Name</strong><br>Our Lady of Fatima Shrine</div>
+            <div><strong style="color:var(--gold);">Location</strong><br>Krishnagiri, Tamil Nadu</div>
+            <div><strong style="color:var(--gold);">Diocese</strong><br>Diocese of Dharmapuri</div>
+            <div><strong style="color:var(--gold);">Parish Established</strong><br>1972 (Fatima Church)</div>
+            <div><strong style="color:var(--gold);">Phone</strong><br>04343-236836</div>
+            <div><strong style="color:var(--gold);">Email</strong><br>fathimashrine.kgri@gmail.com</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           PANEL: GALLERY MANAGER
+           ====================================================== -->
+      <div class="admin-panel" id="panel-gallery">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-upload"></i> Upload Photos</span>
+          </div>
+          <div class="admin-form-row" style="margin-bottom:16px;">
+            <div class="admin-form-group">
+              <label class="admin-label">Photo Category</label>
+              <select class="admin-select" id="gallery-cat">
+                <option value="church">Church Building</option>
+                <option value="liturgy">Liturgical Celebrations</option>
+                <option value="feast">Feast Celebrations</option>
+                <option value="youth">Youth Activities</option>
+                <option value="community">Community Service</option>
+                <option value="events">Special Events</option>
+              </select>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Photo Label / Caption</label>
+              <input type="text" class="admin-input" id="gallery-label" placeholder="Enter photo caption" />
+            </div>
+          </div>
+
+          <div class="upload-zone" id="gallery-upload-zone">
+            <input type="file" id="gallery-file-input" accept="image/*" multiple aria-label="Upload gallery photos" />
+            <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <div class="upload-text">Click or drag & drop photos here</div>
+            <div class="upload-hint">Supported: JPG, PNG, WebP (Max 5MB each)</div>
+          </div>
+
+          <div class="uploaded-grid" id="uploaded-preview"></div>
+
+          <button class="admin-btn-sm admin-btn-gold" style="margin-top:16px; padding:12px 24px;" id="save-gallery-btn">
+            <i class="fas fa-save"></i> Save to Gallery
+          </button>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-images"></i> Current Gallery</span>
+            <button class="admin-btn-sm admin-btn-ghost" id="clear-gallery-btn">
+              <i class="fas fa-trash"></i> Clear All Custom
+            </button>
+          </div>
+          <div id="gallery-manager-grid" class="uploaded-grid"></div>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           PANEL: EVENTS MANAGER
+           ====================================================== -->
+      <div class="admin-panel" id="panel-events">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-plus-circle"></i> Add New Event</span>
+          </div>
+          <form class="admin-form" id="event-add-form">
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Event Title *</label>
+                <input type="text" class="admin-input" id="ev-title" placeholder="Event title" required />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Event Type</label>
+                <select class="admin-select" id="ev-type">
+                  <option value="Liturgy">Liturgy</option>
+                  <option value="Feast Day">Feast Day</option>
+                  <option value="Annual Feast">Annual Feast</option>
+                  <option value="Community">Community</option>
+                  <option value="Youth">Youth Event</option>
+                  <option value="Special">Special Event</option>
+                </select>
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Day *</label>
+                <input type="text" class="admin-input" id="ev-day" placeholder="e.g. 13" maxlength="2" />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Month *</label>
+                <input type="text" class="admin-input" id="ev-month" placeholder="e.g. May" />
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Year *</label>
+                <input type="text" class="admin-input" id="ev-year" placeholder="e.g. 2026" />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Time</label>
+                <input type="text" class="admin-input" id="ev-time" placeholder="e.g. 6:00 AM – 9:00 PM" />
+              </div>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Venue</label>
+              <input type="text" class="admin-input" id="ev-venue" placeholder="Venue / location" />
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Description</label>
+              <textarea class="admin-textarea" id="ev-desc" placeholder="Event description..."></textarea>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Tab Category</label>
+              <select class="admin-select" id="ev-tab">
+                <option value="upcoming">Upcoming Events</option>
+                <option value="past">Past Events</option>
+                <option value="feast">Annual Feast</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button type="submit" class="admin-btn-sm admin-btn-gold" id="ev-submit-btn" style="padding:12px 24px;">
+                <i class="fas fa-plus"></i> Add Event
+              </button>
+              <button type="button" id="ev-cancel-edit" class="admin-btn-sm admin-btn-ghost" style="padding:12px 20px;display:none;">
+                <i class="fas fa-times"></i> Cancel Edit
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-calendar-alt"></i> All Events</span>
+            <button class="admin-btn-sm admin-btn-ghost" id="clear-events-btn">
+              <i class="fas fa-trash"></i> Clear Custom
+            </button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Title</th>
+                  <th>Type</th>
+                  <th>Category</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="events-admin-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           PANEL: MASS TIMINGS
+           ====================================================== -->
+      <div class="admin-panel" id="panel-timings">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-clock"></i> Edit Mass Timings</span>
+            <button class="admin-btn-sm admin-btn-gold" id="save-timings-btn">
+              <i class="fas fa-save"></i> Save Changes
+            </button>
+          </div>
+          <div class="timing-editor-grid" id="timing-editor-grid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           PANEL: PARISH PRIEST
+           ====================================================== -->
+      <div class="admin-panel" id="panel-priest">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-user-tie"></i> Update Parish Priest Information</span>
+          </div>
+          <form class="admin-form" id="priest-update-form">
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Priest Name *</label>
+                <input type="text" class="admin-input" id="pr-name" placeholder="Rev. Fr. Full Name" />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Serving Since</label>
+                <input type="text" class="admin-input" id="pr-since" placeholder="e.g. 2025" />
+              </div>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Biography</label>
+              <textarea class="admin-textarea" id="pr-bio" rows="4" placeholder="Brief biography of the parish priest..."></textarea>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Upload Priest Photo</label>
+              <div class="upload-zone" style="padding:24px; margin-top:4px;">
+                <input type="file" id="priest-photo-input" accept="image/*" aria-label="Upload priest photo" />
+                <div class="upload-icon" style="font-size:1.8rem; margin-bottom:8px;"><i class="fas fa-camera"></i></div>
+                <div class="upload-text">Click to upload photo</div>
+                <div class="upload-hint">JPG or PNG, max 2MB</div>
+              </div>
+              <div id="priest-photo-preview" style="margin-top:12px;"></div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button type="submit" class="admin-btn-sm admin-btn-gold" style="padding:12px 24px;">
+                <i class="fas fa-save"></i> Save Priest Info
+              </button>
+              <button type="button" id="remove-priest-photo" class="admin-btn-sm admin-btn-ghost" style="padding:12px 20px;">
+                <i class="fas fa-trash"></i> Remove Photo
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           PANEL: PRIESTS HISTORY
+           ====================================================== -->
+      <div class="admin-panel" id="panel-priests-list">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-plus-circle"></i> Add Priest to History</span>
+          </div>
+          <form class="admin-form" id="priest-history-form">
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Priest Name *</label>
+                <input type="text" class="admin-input" id="ph-name" placeholder="Rev. Fr. Name" required />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Period *</label>
+                <input type="text" class="admin-input" id="ph-period" placeholder="e.g. 1930 – 1963" required />
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Duration</label>
+                <input type="text" class="admin-input" id="ph-duration" placeholder="e.g. ~33 years" />
+              </div>
+              <div class="admin-form-group" style="display:flex; align-items:flex-end;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.85rem; color:var(--text-secondary);">
+                  <input type="checkbox" id="ph-current" style="accent-color:var(--gold);" />
+                  Mark as Current Parish Priest
+                </label>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button type="submit" class="admin-btn-sm admin-btn-gold" id="ph-submit-btn" style="padding:12px 24px;">
+                <i class="fas fa-plus"></i> Add Priest
+              </button>
+              <button type="button" id="ph-cancel-edit" class="admin-btn-sm admin-btn-ghost" style="padding:12px 20px;display:none;">
+                <i class="fas fa-times"></i> Cancel Edit
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-list-ol"></i> Parish Priests List</span>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Period</th>
+                  <th>Duration</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="priests-admin-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Priests from Parish -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-cross"></i> Add Priest from Parish</span>
+          </div>
+          <form class="admin-form" id="parish-priest-form">
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Priest Name *</label>
+                <input type="text" class="admin-input" id="pp-name" placeholder="Rev. Fr. Name" required />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Ordination Date</label>
+                <input type="text" class="admin-input" id="pp-ordination" placeholder="e.g. 15 June 2000" />
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Diocese / Congregation</label>
+                <input type="text" class="admin-input" id="pp-diocese" placeholder="Diocese or Congregation name" />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Parents</label>
+                <input type="text" class="admin-input" id="pp-parents" placeholder="Father & Mother names" />
+              </div>
+            </div>
+            <button type="submit" class="admin-btn-sm admin-btn-gold" style="padding:12px 24px; align-self:flex-start;">
+              <i class="fas fa-plus"></i> Add Priest from Parish
+            </button>
+          </form>
+        </div>
+
+        <!-- LIST: Priests from Parish -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-list"></i> Priests from This Parish</span>
+          </div>
+          <div id="parish-priests-list"><p style="color:var(--text-muted);font-size:0.85rem;">Loading...</p></div>
+        </div>
+
+        <!-- FORM: Sisters from Parish -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-dove"></i> Add Sister from Parish
+          </span>
+          </div>
+          <form class="admin-form" id="parish-sister-form-placeholder" style="display:none;">
+          </form>
+        </div>
+
+        <!-- Sisters from Parish -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-dove"></i> Add Sister from Parish</span>
+          </div>
+          <form class="admin-form" id="parish-sister-form">
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Sister Name *</label>
+                <input type="text" class="admin-input" id="ps-name" placeholder="Sr. Name" required />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Congregation</label>
+                <input type="text" class="admin-input" id="ps-congregation" placeholder="Congregation / Order" />
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">First Vow</label>
+                <input type="text" class="admin-input" id="ps-firstvow" placeholder="Date of First Vow" />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Final Vow</label>
+                <input type="text" class="admin-input" id="ps-finalvow" placeholder="Date of Final Vow" />
+              </div>
+            </div>
+            <button type="submit" class="admin-btn-sm admin-btn-gold" style="padding:12px 24px; align-self:flex-start;">
+              <i class="fas fa-plus"></i> Add Sister from Parish
+            </button>
+          </form>
+        </div>
+
+        <!-- LIST: Sisters from Parish -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-list"></i> Sisters from This Parish</span>
+          </div>
+          <div id="parish-sisters-list"><p style="color:var(--text-muted);font-size:0.85rem;">Loading...</p></div>
+        </div>
+
+        <!-- Hidden placeholder to close the open form tag above -->
+        <div style="display:none;">
+          </form>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           PANEL: PRAYER REQUESTS
+           ====================================================== -->
+      <div class="admin-panel" id="panel-prayer">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-hands-praying"></i> Prayer Requests Inbox</span>
+            <div style="display:flex;gap:8px;">
+              <button class="admin-btn-sm admin-btn-ghost" id="clear-prayers-btn">
+                <i class="fas fa-trash"></i> Clear All
+              </button>
+            </div>
+          </div>
+          <div id="prayer-requests-list">
+            <div style="text-align:center; padding:40px; color:var(--text-muted);">
+              <div style="font-size:3rem; margin-bottom:12px;">🙏</div>
+              <p>No prayer requests yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           PANEL: SOCIAL MEDIA LINKS
+           ====================================================== -->
+      <div class="admin-panel" id="panel-social">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-share-alt"></i> Social Media Links</span>
+            <button class="admin-btn-sm admin-btn-gold" id="save-social-btn">
+              <i class="fas fa-save"></i> Save Links
+            </button>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:20px;">
+            Enter the full URL for each social media platform. Leave blank to hide the icon.
+          </p>
+          <div class="social-links-grid">
+            <div class="social-link-row">
+              <div class="social-link-icon" style="background:#25D366;"><i class="fab fa-whatsapp"></i></div>
+              <input type="url" id="sl-whatsapp" placeholder="WhatsApp group link or number link" />
+            </div>
+            <div class="social-link-row">
+              <div class="social-link-icon" style="background:#1877F2;"><i class="fab fa-facebook-f"></i></div>
+              <input type="url" id="sl-facebook" placeholder="Facebook page URL" />
+            </div>
+            <div class="social-link-row">
+              <div class="social-link-icon" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);"><i class="fab fa-instagram"></i></div>
+              <input type="url" id="sl-instagram" placeholder="Instagram profile URL" />
+            </div>
+            <div class="social-link-row">
+              <div class="social-link-icon" style="background:#FF0000;"><i class="fab fa-youtube"></i></div>
+              <input type="url" id="sl-youtube" placeholder="YouTube channel URL" />
+            </div>
+            <div class="social-link-row">
+              <div class="social-link-icon" style="background:#2CA5E0;"><i class="fab fa-telegram-plane"></i></div>
+              <input type="url" id="sl-telegram" placeholder="Telegram channel/group link" />
+            </div>
+            <div class="social-link-row">
+              <div class="social-link-icon" style="background:#000;"><i class="fab fa-x-twitter"></i></div>
+              <input type="url" id="sl-twitter" placeholder="X (Twitter) profile URL" />
+            </div>
+            <div class="social-link-row">
+              <div class="social-link-icon" style="background:#0A66C2;"><i class="fab fa-linkedin-in"></i></div>
+              <input type="url" id="sl-linkedin" placeholder="LinkedIn page URL" />
+            </div>
+            <div class="social-link-row">
+              <div class="social-link-icon" style="background:#C9A84C;"><i class="fas fa-envelope"></i></div>
+              <input type="email" id="sl-email" placeholder="Email address" value="fathimashrine.kgri@gmail.com" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           PANEL: CONTACT DETAILS
+           ====================================================== -->
+      <div class="admin-panel" id="panel-contact">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-address-card"></i> Update Contact Details</span>
+            <button class="admin-btn-sm admin-btn-gold" id="save-contact-btn">
+              <i class="fas fa-save"></i> Save Changes
+            </button>
+          </div>
+          <form class="admin-form" id="contact-update-form">
+            <div class="admin-form-group">
+              <label class="admin-label">Shrine Name</label>
+              <input type="text" class="admin-input" id="ct-name" value="Our Lady of Fatima Shrine" />
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Address Line 1</label>
+              <input type="text" class="admin-input" id="ct-addr1" value="Bangalore Road" />
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">City</label>
+                <input type="text" class="admin-input" id="ct-city" value="Krishnagiri – 635001" />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">State</label>
+                <input type="text" class="admin-input" id="ct-state" value="Tamil Nadu, India" />
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Phone</label>
+                <input type="text" class="admin-input" id="ct-phone" value="04343-236836" />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Email</label>
+                <input type="email" class="admin-input" id="ct-email" value="fathimashrine.kgri@gmail.com" />
+              </div>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Google Maps Embed URL</label>
+              <textarea class="admin-textarea" id="ct-maps" rows="3" placeholder="Paste Google Maps embed URL here..."></textarea>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label class="admin-label">Office Hours (Weekdays)</label>
+                <input type="text" class="admin-input" id="ct-hours-wday" value="8:00 AM – 12:00 PM, 3:00 PM – 6:00 PM" />
+              </div>
+              <div class="admin-form-group">
+                <label class="admin-label">Office Hours (Sunday)</label>
+                <input type="text" class="admin-input" id="ct-hours-sun" value="After Morning Mass – 12:00 PM" />
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           PANEL: CHANGE PASSWORD
+           ====================================================== -->
+      <div class="admin-panel" id="panel-password">
+        <div class="admin-card" style="max-width:480px;">
+          <div class="admin-card-header">
+            <span class="admin-card-title"><i class="fas fa-key"></i> Change Admin Password</span>
+          </div>
+          <form class="admin-form" id="password-change-form">
+            <div class="admin-form-group">
+              <label class="admin-label">Current Password</label>
+              <input type="password" class="admin-input" id="pw-current" placeholder="Current password" />
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">New Password</label>
+              <input type="password" class="admin-input" id="pw-new" placeholder="New password (min 6 chars)" />
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Confirm New Password</label>
+              <input type="password" class="admin-input" id="pw-confirm" placeholder="Confirm new password" />
+            </div>
+            <div class="login-error" id="pw-error"></div>
+            <button type="submit" class="admin-btn-sm admin-btn-gold" style="padding:12px 24px; align-self:flex-start;">
+              <i class="fas fa-save"></i> Update Password
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- end admin-main -->
+</div><!-- end admin-app -->
+
+<!-- CONFIRM DIALOG -->
+<div id="confirm-dialog">
+  <div class="confirm-box">
+    <div class="confirm-icon">⚠️</div>
+    <h3 class="confirm-title" id="confirm-title">Are you sure?</h3>
+    <p class="confirm-text" id="confirm-text">This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="confirm-btn confirm-yes" id="confirm-yes">Delete</button>
+      <button class="confirm-btn confirm-no" id="confirm-no">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="admin-toast"><i class="fas fa-check-circle"></i> <span id="admin-toast-msg">Saved!</span></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
